@@ -1,0 +1,920 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plan Táctico de Convivencia - U.E. Buena Fe</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700&family=Source+Sans+3:ital,wght@0,300;0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --azul-noche: #0a1628;
+            --azul-medio: #1a3a6e;
+            --azul-vivo: #1d4ed8;
+            --dorado: #f59e0b;
+            --dorado-claro: #fcd34d;
+            --rojo: #dc2626;
+            --verde: #16a34a;
+            --blanco: #f8fafc;
+            --gris-suave: #f1f5f9;
+            --gris-texto: #475569;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background-color: var(--gris-suave);
+            color: #1e293b;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 { font-family: 'Oswald', sans-serif; }
+
+        /* ─── HERO ─── */
+        .hero {
+            background: linear-gradient(135deg, var(--azul-noche) 0%, var(--azul-medio) 60%, #1e3a8a 100%);
+            color: white;
+            padding: 3rem 1.5rem 4rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -60px; right: -60px;
+            width: 280px; height: 280px;
+            background: radial-gradient(circle, rgba(245,158,11,0.15) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -80px; left: -40px;
+            width: 220px; height: 220px;
+            background: radial-gradient(circle, rgba(29,78,216,0.3) 0%, transparent 70%);
+            border-radius: 50%;
+        }
+        .hero-inner {
+            max-width: 960px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 2rem;
+            align-items: center;
+            justify-content: space-between;
+        }
+        .hero-text { flex: 1 1 300px; }
+        .hero-badge {
+            flex: 0 1 200px;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 12px;
+            padding: 1.2rem;
+            text-align: center;
+            backdrop-filter: blur(8px);
+        }
+        .hero-badge .label {
+            font-size: 0.6rem;
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: var(--dorado);
+            font-weight: 700;
+            margin-bottom: 0.4rem;
+        }
+        .hero-badge .colegio { font-size: 1.1rem; font-weight: 700; font-family: 'Oswald', sans-serif; }
+        .hero-badge .sub { font-size: 0.7rem; opacity: 0.7; margin-top: 0.3rem; }
+
+        .tag-gestion {
+            display: inline-block;
+            background: var(--dorado);
+            color: var(--azul-noche);
+            font-size: 0.6rem;
+            font-weight: 700;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.7rem;
+            border-radius: 3px;
+            margin-bottom: 0.8rem;
+        }
+        .hero h1 {
+            font-size: clamp(1.6rem, 5vw, 3rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: -0.02em;
+            color: var(--dorado-claro);
+            line-height: 1.1;
+            margin-bottom: 0.6rem;
+        }
+        .hero .subtitulo {
+            font-style: italic;
+            font-size: clamp(0.85rem, 2vw, 1rem);
+            opacity: 0.85;
+            font-weight: 300;
+        }
+
+        /* ─── LAYOUT ─── */
+        .contenedor { max-width: 960px; margin: 0 auto; padding: 2.5rem 1.2rem; }
+
+        /* ─── TARJETAS ─── */
+        .card {
+            background: white;
+            border-radius: 14px;
+            box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+            padding: 1.8rem;
+            margin-bottom: 1.5rem;
+        }
+        .card-accent-azul { border-top: 5px solid var(--azul-vivo); }
+        .card-accent-dorado { border-top: 5px solid var(--dorado); }
+        .card-accent-rojo { border-top: 5px solid var(--rojo); }
+        .card-accent-verde { border-top: 5px solid var(--verde); }
+
+        /* ─── TÍTULOS DE SECCIÓN ─── */
+        .sec-title {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1rem, 3vw, 1.25rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            color: var(--azul-noche);
+            border-left: 5px solid var(--dorado);
+            padding-left: 0.9rem;
+            margin-bottom: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+        }
+        .sec-title .num {
+            background: var(--azul-noche);
+            color: var(--dorado);
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 0.15rem 0.4rem;
+            border-radius: 3px;
+        }
+
+        /* ─── GRIDS ─── */
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 1.2rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; }
+
+        /* ─── PUNTOS CRÍTICOS ─── */
+        .punto-critico {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.8rem;
+            background: #fff7ed;
+            border: 1px solid #fed7aa;
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .punto-critico .icono {
+            font-size: 1.4rem;
+            flex-shrink: 0;
+        }
+        .punto-critico h4 { font-size: 0.8rem; font-weight: 700; color: #92400e; text-transform: uppercase; margin-bottom: 0.2rem; }
+        .punto-critico p { font-size: 0.72rem; color: #78350f; line-height: 1.4; }
+
+        /* ─── ROLES DRAMATIZACIÓN ─── */
+        .rol-card {
+            border-radius: 10px;
+            padding: 1.1rem;
+            text-align: center;
+            border: 2px solid transparent;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .rol-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+        .rol-agresor { background: #fef2f2; border-color: #fca5a5; }
+        .rol-victima { background: #eff6ff; border-color: #93c5fd; }
+        .rol-espectador { background: #fefce8; border-color: #fde047; }
+        .rol-narrador { background: #f0fdf4; border-color: #86efac; }
+        .rol-card .rol-icono { font-size: 1.8rem; margin-bottom: 0.5rem; }
+        .rol-card h4 { font-size: 0.8rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.3rem; }
+        .rol-card p { font-size: 0.68rem; line-height: 1.4; color: var(--gris-texto); }
+
+        /* ─── GUÍA DOCENTE ─── */
+        .paso {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            padding: 0.9rem 0;
+            border-bottom: 1px dashed #e2e8f0;
+        }
+        .paso:last-child { border-bottom: none; }
+        .paso-num {
+            background: var(--azul-vivo);
+            color: white;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 700;
+            font-size: 0.75rem;
+            width: 28px;
+            height: 28px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+        .paso-tiempo {
+            background: var(--dorado);
+            color: var(--azul-noche);
+            font-size: 0.6rem;
+            font-weight: 700;
+            padding: 0.1rem 0.5rem;
+            border-radius: 20px;
+            margin-bottom: 0.2rem;
+            display: inline-block;
+        }
+        .paso h4 { font-size: 0.82rem; font-weight: 700; color: var(--azul-noche); margin-bottom: 0.15rem; }
+        .paso p { font-size: 0.72rem; color: var(--gris-texto); line-height: 1.4; }
+
+        /* ─── BRIGADAS ─── */
+        .brigada-item {
+            background: #eff6ff;
+            border-radius: 10px;
+            padding: 1rem;
+            border-left: 4px solid var(--azul-vivo);
+        }
+        .brigada-item h4 { font-size: 0.8rem; font-weight: 700; color: var(--azul-noche); text-transform: uppercase; margin-bottom: 0.4rem; }
+        .brigada-item p { font-size: 0.72rem; color: #1e40af; line-height: 1.4; }
+
+        /* ─── BADGE LIVE ─── */
+        .badge-live {
+            background: var(--rojo);
+            color: white;
+            font-size: 0.55rem;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.2rem 0.6rem;
+            border-radius: 3px;
+            animation: pulso 2s infinite;
+        }
+        @keyframes pulso { 0%,100%{opacity:1} 50%{opacity:0.55} }
+
+        /* ─── TIMELINE MENSUAL ─── */
+        .timeline { position: relative; padding-left: 1.5rem; }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 0.45rem;
+            top: 0; bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--azul-vivo), var(--dorado));
+            border-radius: 2px;
+        }
+        .tl-item {
+            position: relative;
+            padding: 0 0 1.2rem 1rem;
+        }
+        .tl-item::before {
+            content: '';
+            position: absolute;
+            left: -1.05rem;
+            top: 0.4rem;
+            width: 10px;
+            height: 10px;
+            background: var(--dorado);
+            border: 2px solid var(--azul-vivo);
+            border-radius: 50%;
+        }
+        .tl-item h4 { font-size: 0.82rem; font-weight: 700; color: var(--azul-noche); margin-bottom: 0.15rem; }
+        .tl-item p { font-size: 0.72rem; color: var(--gris-texto); line-height: 1.4; }
+
+        /* ─── VIDEO / REDES ─── */
+        .red-social {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: white;
+            border: 1px solid #e2e8f0;
+            border-radius: 10px;
+            padding: 0.8rem 1rem;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: var(--azul-noche);
+        }
+        .red-social .rs-icon { font-size: 1.2rem; }
+        .rs-ig { border-left: 4px solid #e1306c; }
+        .rs-tt { border-left: 4px solid #000; }
+        .rs-wa { border-left: 4px solid #25d366; }
+        .rs-yt { border-left: 4px solid #ff0000; }
+
+        /* ─── EVALUACIÓN ─── */
+        .eval-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.6rem 0;
+            border-bottom: 1px solid #f1f5f9;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #1e293b;
+        }
+        .eval-item:last-child { border-bottom: none; }
+        .eval-item i { color: var(--azul-vivo); width: 16px; }
+
+        /* ─── CONCLUSIÓN ─── */
+        .conclusion-card {
+            background: linear-gradient(135deg, var(--azul-noche) 0%, #1e3a8a 100%);
+            color: white;
+            border-radius: 14px;
+            padding: 2rem;
+            margin-bottom: 1.5rem;
+        }
+        .conclusion-card h2 { color: var(--dorado); margin-bottom: 1rem; font-size: 1.3rem; }
+        .conclusion-card p { font-size: 0.88rem; line-height: 1.7; opacity: 0.92; font-style: italic; }
+        .conclusion-card .firma {
+            margin-top: 1.5rem;
+            padding-top: 1rem;
+            border-top: 1px solid rgba(255,255,255,0.15);
+            font-size: 0.65rem;
+            text-align: center;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--dorado);
+            font-weight: 700;
+        }
+
+        /* ─── CARTEL ANTI-BULLYING ─── */
+        .cartel {
+            background: linear-gradient(145deg, #0a1628 0%, #1a3a6e 40%, #0f172a 100%);
+            border-radius: 20px;
+            padding: clamp(2rem, 5vw, 3.5rem) clamp(1.5rem, 4vw, 3rem);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+        }
+        .cartel::before {
+            content: '';
+            position: absolute;
+            top: -100px; left: 50%;
+            transform: translateX(-50%);
+            width: 400px; height: 400px;
+            background: radial-gradient(circle, rgba(245,158,11,0.12) 0%, transparent 65%);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .cartel .estrella-deco {
+            font-size: clamp(2.5rem, 8vw, 4rem);
+            margin-bottom: 0.5rem;
+            display: block;
+            filter: drop-shadow(0 0 12px rgba(245,158,11,0.5));
+        }
+        .cartel .linea-superior {
+            font-size: clamp(0.6rem, 1.5vw, 0.75rem);
+            letter-spacing: 0.3em;
+            text-transform: uppercase;
+            color: var(--dorado);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+            opacity: 0.9;
+        }
+        .cartel h2 {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1.6rem, 6vw, 3.5rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: white;
+            line-height: 1.05;
+            margin-bottom: 0.4rem;
+        }
+        .cartel h2 span { color: var(--dorado-claro); display: block; }
+        .cartel .subtexto {
+            font-size: clamp(0.75rem, 2vw, 0.95rem);
+            color: rgba(255,255,255,0.7);
+            font-style: italic;
+            margin-bottom: 2rem;
+            font-weight: 300;
+        }
+        .cartel-actores {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 0.8rem;
+            margin-bottom: 2rem;
+        }
+        .actor-pill {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: rgba(255,255,255,0.1);
+            border: 1px solid rgba(255,255,255,0.2);
+            border-radius: 50px;
+            padding: 0.5rem 1.1rem;
+            color: white;
+            font-size: clamp(0.7rem, 1.8vw, 0.85rem);
+            font-weight: 600;
+            backdrop-filter: blur(4px);
+            transition: background 0.2s;
+        }
+        .actor-pill:hover { background: rgba(245,158,11,0.2); border-color: var(--dorado); }
+        .actor-pill i { font-size: 1rem; color: var(--dorado); }
+
+        .cartel-lema {
+            background: var(--dorado);
+            color: var(--azul-noche);
+            display: inline-block;
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(0.9rem, 3vw, 1.4rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 0.6rem 2rem;
+            border-radius: 6px;
+            margin-bottom: 1.5rem;
+            box-shadow: 0 4px 20px rgba(245,158,11,0.4);
+        }
+        .cartel-compromiso {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+            gap: 1rem;
+            margin-top: 1.5rem;
+        }
+        .compromiso-item {
+            background: rgba(255,255,255,0.06);
+            border: 1px solid rgba(255,255,255,0.12);
+            border-radius: 10px;
+            padding: 1rem;
+        }
+        .compromiso-item .ci-icono { font-size: 1.5rem; margin-bottom: 0.4rem; }
+        .compromiso-item h4 {
+            font-size: clamp(0.65rem, 1.5vw, 0.75rem);
+            font-weight: 700;
+            text-transform: uppercase;
+            color: var(--dorado);
+            margin-bottom: 0.3rem;
+        }
+        .compromiso-item p { font-size: clamp(0.6rem, 1.3vw, 0.68rem); color: rgba(255,255,255,0.65); line-height: 1.4; }
+
+        .cartel-footer-text {
+            margin-top: 2rem;
+            font-size: clamp(0.6rem, 1.2vw, 0.68rem);
+            letter-spacing: 0.2em;
+            text-transform: uppercase;
+            color: rgba(255,255,255,0.35);
+        }
+
+        /* ─── BOTÓN IMPRIMIR ─── */
+        .btn-print {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.7rem;
+            background: var(--azul-vivo);
+            color: white;
+            font-family: 'Oswald', sans-serif;
+            font-weight: 600;
+            font-size: 0.85rem;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 0.9rem 2.5rem;
+            border-radius: 50px;
+            border: none;
+            cursor: pointer;
+            box-shadow: 0 4px 20px rgba(29,78,216,0.35);
+            transition: background 0.2s, transform 0.15s;
+            margin: 0 auto;
+        }
+        .btn-print:hover { background: #1e40af; transform: translateY(-2px); }
+        .btn-print:active { transform: scale(0.97); }
+
+        /* ─── FOOTER ─── */
+        footer {
+            background: var(--azul-noche);
+            color: rgba(255,255,255,0.4);
+            text-align: center;
+            padding: 1.5rem 1rem;
+            font-size: 0.65rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+        }
+
+        /* ─── PRINT ─── */
+        @media print {
+            .no-print { display: none !important; }
+            .card, .cartel { box-shadow: none; border: 1px solid #ddd; page-break-inside: avoid; }
+            body { background: white; }
+            .hero { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+        }
+
+        /* ─── RESPONSIVE HELPERS ─── */
+        @media (max-width: 480px) {
+            .card { padding: 1.2rem; }
+            .paso { flex-direction: column; gap: 0.5rem; }
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        }
+    </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  HERO                                                       -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<header class="hero">
+    <div class="hero-inner">
+        <div class="hero-text">
+            <span class="tag-gestion">Gestión 2026</span>
+            <h1>"Plan Táctico de Justicia Estudiantil: Estrategia Integral de Concientización y Lucha contra el Bullying Escolar"</h1>
+            <p class="subtitulo">"Justicia Estudiantil: Identificación Real y Acción en Puntos Críticos"</p>
+        </div>
+        <div class="hero-badge">
+            <p class="label">Comisión Disciplinaria</p>
+            <p class="colegio">U.E. Buena Fe</p>
+            <p class="sub">Satélite Norte · Warnes</p>
+        </div>
+    </div>
+</header>
+
+<!-- ═══════════════════════════════════════════════════════════ -->
+<!--  CONTENIDO PRINCIPAL                                        -->
+<!-- ═══════════════════════════════════════════════════════════ -->
+<main class="contenedor">
+
+    <!-- 1. DATOS Y JUSTIFICACIÓN -->
+    <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card card-accent-azul">
+            <h2 class="sec-title"><span class="num">01</span> Datos Generales</h2>
+            <ul style="list-style:none; font-size:0.8rem; line-height:2;">
+                <li><strong>📚 Población:</strong> 1ro a 6to Secundaria</li>
+                <li><strong>📍 Zona:</strong> Satélite Norte, Warnes</li>
+                <li><strong>🗓 Frecuencia:</strong> Actividades mensuales</li>
+                <li><strong>🎯 Estrategia:</strong> Dramatización + Brigadas + Contenido Digital</li>
+                <li><strong>🏫 Institución:</strong> U.E. Buena Fe</li>
+            </ul>
+        </div>
+        <div class="card card-accent-dorado">
+            <h2 class="sec-title"><span class="num">02</span> Justificación</h2>
+            <p style="font-size:0.8rem; line-height:1.7; color:var(--gris-texto); font-style:italic;">
+                "El bullying se detiene cuando el estudiante deja de ser espectador pasivo y se identifica con la justicia. Este plan combina <strong>Dramatizaciones en Aula</strong> para generar reflexión profunda, <strong>Actos Cívicos Temáticos</strong> para concientizar a toda la comunidad, y <strong>Brigadas Estudiantiles</strong> para ocupar los puntos ciegos del colegio. No es una tarea: es un movimiento para recuperar la U.E. Buena Fe."
+            </p>
+        </div>
+    </div>
+
+    <!-- 2. PUNTOS CRÍTICOS -->
+    <div class="card card-accent-rojo">
+        <h2 class="sec-title"><span class="num">03</span> Mapa de Puntos Críticos <i class="fas fa-location-crosshairs" style="color:var(--rojo); margin-left:0.4rem;"></i></h2>
+        <p style="font-size:0.78rem; color:var(--gris-texto); margin-bottom:1.2rem;">
+            Identificados por la dirección del colegio mediante observación directa y reportes del personal docente. Las brigadas operarán con prioridad en estas zonas.
+        </p>
+        <div class="grid-4">
+            <div class="punto-critico">
+                <span class="icono">🚻</span>
+                <div>
+                    <h4>Baños</h4>
+                    <p>Zona de mayor ocurrencia de acoso físico y verbal. Requiere monitoreo en parejas durante recreos.</p>
+                </div>
+            </div>
+            <div class="punto-critico">
+                <span class="icono">🚪</span>
+                <div>
+                    <h4>Pasillos Cerrados</h4>
+                    <p>Espacios sin visibilidad docente. Punto de intimidación frecuente entre clases.</p>
+                </div>
+            </div>
+            <div class="punto-critico">
+                <span class="icono">🧱</span>
+                <div>
+                    <h4>Muro Perimetral</h4>
+                    <p>Zona ciega alejada del patio principal. Se usa para aislar víctimas del grupo.</p>
+                </div>
+            </div>
+            <div class="punto-critico">
+                <span class="icono">🚶</span>
+                <div>
+                    <h4>Salida Escolar</h4>
+                    <p>Momento de vulnerabilidad al finalizar clases. Conflictos frecuentes sin supervisión.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 3. DRAMATIZACIONES EN AULA -->
+    <div class="card card-accent-azul">
+        <div style="display:flex; align-items:center; gap:0.8rem; flex-wrap:wrap; margin-bottom:0.5rem;">
+            <h2 class="sec-title" style="margin-bottom:0;"><span class="num">04</span> Dramatizaciones en el Aula</h2>
+            <span class="badge-live">En Vivo</span>
+        </div>
+        <p style="font-size:0.75rem; color:var(--gris-texto); margin-bottom:1.4rem; font-style:italic;">
+            Cada profesor organiza la actividad en su aula, duración de <strong>10 a 15 minutos</strong>. La mejor dramatización del mes se presenta en el acto cívico del lunes frente a toda la comunidad escolar.
+        </p>
+
+        <!-- Los 4 roles -->
+        <h3 style="font-size:0.82rem; font-weight:700; text-transform:uppercase; color:var(--azul-noche); margin-bottom:0.8rem; letter-spacing:0.05em;">
+            Los 4 Roles del Triángulo del Bullying
+        </h3>
+        <div class="grid-4" style="margin-bottom:1.5rem;">
+            <div class="rol-card rol-agresor">
+                <div class="rol-icono">😠</div>
+                <h4 style="color:#dc2626;">El Agresor</h4>
+                <p>Representa los comportamientos de poder y dominación. El actor reflexiona sobre las causas de su conducta.</p>
+            </div>
+            <div class="rol-card rol-victima">
+                <div class="rol-icono">😔</div>
+                <h4 style="color:#1d4ed8;">La Víctima</h4>
+                <p>Expresa el impacto emocional del acoso. Genera empatía directa en los compañeros espectadores.</p>
+            </div>
+            <div class="rol-card rol-espectador">
+                <div class="rol-icono">😶</div>
+                <h4 style="color:#ca8a04;">El Espectador Pasivo</h4>
+                <p>Quien observa y no actúa. El rol más importante: demuestra que el silencio también es parte del problema.</p>
+            </div>
+            <div class="rol-card rol-narrador">
+                <div class="rol-icono">🎙️</div>
+                <h4 style="color:#16a34a;">El Narrador</h4>
+                <p>Explica al público lo que ocurre, hace pausas para reflexión y guía al espectador hacia la acción correcta.</p>
+            </div>
+        </div>
+
+        <!-- Tipos de escenas -->
+        <h3 style="font-size:0.82rem; font-weight:700; text-transform:uppercase; color:var(--azul-noche); margin-bottom:0.8rem; letter-spacing:0.05em;">
+            Tipos de Escenas Sugeridas
+        </h3>
+        <div class="grid-2">
+            <div style="padding:1rem; border-radius:10px; background:#fef2f2; border:1px solid #fca5a5;">
+                <h4 style="font-size:0.78rem; color:#dc2626; font-weight:700; text-transform:uppercase; margin-bottom:0.4rem;">🎭 "El Espejo Social"</h4>
+                <p style="font-size:0.7rem; color:var(--gris-texto); line-height:1.5;">Recreación de situaciones reales de acoso en los puntos críticos del colegio (baños, pasillos). El estudiante ve su realidad desde afuera, generando autocrítica genuina.</p>
+            </div>
+            <div style="padding:1rem; border-radius:10px; background:#f0fdf4; border:1px solid #86efac;">
+                <h4 style="font-size:0.78rem; color:#16a34a; font-weight:700; text-transform:uppercase; margin-bottom:0.4rem;">✅ "El Final de Justicia"</h4>
+                <p style="font-size:0.7rem; color:var(--gris-texto); line-height:1.5;">La dramatización termina siempre con la intervención exitosa de la Brigada Estudiantil, enseñando el protocolo real de protección y denuncia al resto del aula.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4. GUÍA DOCENTE -->
+    <div class="card card-accent-dorado">
+        <h2 class="sec-title"><span class="num">05</span> Guía para el Docente <i class="fas fa-chalkboard-user" style="color:var(--dorado); margin-left:0.4rem;"></i></h2>
+        <p style="font-size:0.75rem; color:var(--gris-texto); margin-bottom:1.2rem;">
+            Estructura sugerida para organizar la dramatización dentro de su hora de clase. Total estimado: <strong>12–15 minutos.</strong>
+        </p>
+        <div class="timeline">
+            <div class="tl-item">
+                <div class="paso-tiempo">Min 0 – 2</div>
+                <h4>Presentación del tema y asignación de roles</h4>
+                <p>El docente presenta brevemente el tema del día (acoso en baños, en pasillos, etc.) y asigna voluntariamente los 4 roles: Agresor, Víctima, Espectador Pasivo y Narrador.</p>
+            </div>
+            <div class="tl-item">
+                <div class="paso-tiempo">Min 2 – 4</div>
+                <h4>Preparación rápida del grupo</h4>
+                <p>Los estudiantes con roles tienen 2 minutos para pensar su actuación. El resto del aula es el público que observará y luego opinará.</p>
+            </div>
+            <div class="tl-item">
+                <div class="paso-tiempo">Min 4 – 9</div>
+                <h4>Dramatización en vivo</h4>
+                <p>Se representa la escena. El Narrador hace pausas estratégicas para que el público reflexione: <em>"¿Qué debería hacer el espectador ahora?"</em></p>
+            </div>
+            <div class="tl-item">
+                <div class="paso-tiempo">Min 9 – 12</div>
+                <h4>Intervención de la Brigada y final de justicia</h4>
+                <p>La escena concluye con la intervención de un brigadista que interrumpe, reporta y acompaña a la víctima. Se muestra el protocolo real de acción.</p>
+            </div>
+            <div class="tl-item">
+                <div class="paso-tiempo">Min 12 – 15</div>
+                <h4>Ronda de reflexión</h4>
+                <p>El docente guía 2–3 preguntas cortas: <em>"¿Cómo se sintió cada rol?" / "¿Qué harías tú en esta situación?"</em> Se registra brevemente para el informe mensual.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 5. ACTO CÍVICO MENSUAL -->
+    <div class="card" style="background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%); border:1px solid #bfdbfe;">
+        <h2 class="sec-title"><span class="num">06</span> Acto Cívico Mensual Temático <i class="fas fa-users" style="color:var(--azul-vivo); margin-left:0.4rem;"></i></h2>
+        <p style="font-size:0.78rem; color:#1e40af; margin-bottom:1.2rem;">
+            Una vez al mes, el lunes de acto cívico se convierte en un espacio de concientización masiva. La mejor dramatización del aula se presenta ante toda la comunidad escolar.
+        </p>
+        <div class="grid-3">
+            <div style="background:white; border-radius:10px; padding:1rem; border-left:4px solid var(--azul-vivo);">
+                <h4 style="font-size:0.78rem; font-weight:700; color:var(--azul-noche); text-transform:uppercase; margin-bottom:0.4rem;"><i class="fas fa-trophy" style="color:var(--dorado); margin-right:0.4rem;"></i> Selección</h4>
+                <p style="font-size:0.7rem; color:var(--gris-texto); line-height:1.5;">El docente elige la dramatización más impactante del mes para presentarla ante todo el colegio.</p>
+            </div>
+            <div style="background:white; border-radius:10px; padding:1rem; border-left:4px solid var(--dorado);">
+                <h4 style="font-size:0.78rem; font-weight:700; color:var(--azul-noche); text-transform:uppercase; margin-bottom:0.4rem;"><i class="fas fa-microphone" style="color:var(--dorado); margin-right:0.4rem;"></i> Presentación</h4>
+                <p style="font-size:0.7rem; color:var(--gris-texto); line-height:1.5;">Los estudiantes actores representan la escena frente a profesores, compañeros de todos los cursos y autoridades.</p>
+            </div>
+            <div style="background:white; border-radius:10px; padding:1rem; border-left:4px solid var(--verde);">
+                <h4 style="font-size:0.78rem; font-weight:700; color:var(--azul-noche); text-transform:uppercase; margin-bottom:0.4rem;"><i class="fas fa-video" style="color:var(--verde); margin-right:0.4rem;"></i> Grabación</h4>
+                <p style="font-size:0.7rem; color:var(--gris-texto); line-height:1.5;">La Célula Creativa graba el acto para convertirlo en contenido reflexivo y difundirlo en redes sociales.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6. BRIGADAS DE JUSTICIA -->
+    <div class="card card-accent-azul">
+        <h2 class="sec-title"><span class="num">07</span> Brigadas de Justicia Estudiantil <i class="fas fa-shield-halved" style="color:var(--azul-vivo); margin-left:0.4rem;"></i></h2>
+        <div style="background:#fef3c7; border:1px solid #fcd34d; border-radius:8px; padding:0.8rem 1rem; margin-bottom:1.2rem; font-size:0.75rem; color:#78350f;">
+            <i class="fas fa-circle-info" style="margin-right:0.4rem;"></i>
+            <strong>Estado actual:</strong> En fase de convocatoria. Se seleccionarán brigadistas por curso mediante proceso voluntario supervisado por la Comisión Disciplinaria.
+        </div>
+        <div class="grid-3">
+            <div class="brigada-item">
+                <h4><i class="fas fa-user-shield" style="margin-right:0.4rem;"></i> Selección</h4>
+                <p>Estudiantes voluntarios por curso, con perfil de liderazgo positivo. Evaluados y aprobados por la Comisión Disciplinaria.</p>
+            </div>
+            <div class="brigada-item">
+                <h4><i class="fas fa-location-dot" style="margin-right:0.4rem;"></i> Operación</h4>
+                <p>Monitoreo en parejas durante recreos en los 4 puntos críticos. Disuasión por presencia activa y visible.</p>
+            </div>
+            <div class="brigada-item">
+                <h4><i class="fas fa-handshake-angle" style="margin-right:0.4rem;"></i> Protocolo</h4>
+                <p>El brigadista no confronta físicamente. Interrumpe, acompaña a la víctima y reporta a la Comisión con evidencia.</p>
+            </div>
+            <div class="brigada-item">
+                <h4><i class="fas fa-graduation-cap" style="margin-right:0.4rem;"></i> Formación</h4>
+                <p>Capacitación mensual en técnicas de mediación, primeros pasos de intervención y manejo emocional.</p>
+            </div>
+            <div class="brigada-item">
+                <h4><i class="fas fa-scale-balanced" style="margin-right:0.4rem;"></i> Justicia</h4>
+                <p>Los casos se resuelven mediante evidencias y testimonios, eliminando el rumor. La Comisión garantiza el proceso justo.</p>
+            </div>
+            <div class="brigada-item">
+                <h4><i class="fas fa-award" style="margin-right:0.4rem;"></i> Reconocimiento</h4>
+                <p>Los brigadistas destacados son reconocidos mensualmente en el acto cívico como modelos de convivencia escolar.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 7. CÉLULA CREATIVA / VIDEOS -->
+    <div class="card card-accent-dorado">
+        <h2 class="sec-title"><span class="num">08</span> Célula Creativa: Contenido Reflexivo Digital <i class="fas fa-clapperboard" style="color:var(--dorado); margin-left:0.4rem;"></i></h2>
+        <p style="font-size:0.78rem; color:var(--gris-texto); margin-bottom:1.2rem;">
+            Los propios estudiantes producen, graban y editan todo el contenido. El objetivo es crear material auténtico que conecte con sus pares en el lenguaje digital que dominan.
+        </p>
+
+        <div class="grid-2" style="margin-bottom:1.2rem;">
+            <div>
+                <h3 style="font-size:0.82rem; font-weight:700; text-transform:uppercase; color:var(--azul-noche); margin-bottom:0.8rem;">Tipos de Contenido</h3>
+                <div style="display:flex; flex-direction:column; gap:0.7rem;">
+                    <div style="display:flex; gap:0.7rem; align-items:flex-start; background:#fffbeb; border-radius:8px; padding:0.8rem; border-left:3px solid var(--dorado);">
+                        <span style="font-size:1.2rem;">🎬</span>
+                        <div>
+                            <h4 style="font-size:0.76rem; font-weight:700; color:var(--azul-noche); margin-bottom:0.2rem;">Videos Reflexivos</h4>
+                            <p style="font-size:0.68rem; color:var(--gris-texto); line-height:1.4;">Resúmenes de dramatizaciones con subtítulos y narración. Formato corto (30–60 seg) para redes sociales.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:0.7rem; align-items:flex-start; background:#fffbeb; border-radius:8px; padding:0.8rem; border-left:3px solid var(--dorado);">
+                        <span style="font-size:1.2rem;">🎙️</span>
+                        <div>
+                            <h4 style="font-size:0.76rem; font-weight:700; color:var(--azul-noche); margin-bottom:0.2rem;">Podcast "Voz Buena Fe"</h4>
+                            <p style="font-size:0.68rem; color:var(--gris-texto); line-height:1.4;">Entrevistas a brigadistas, debates sobre el respeto y testimonios anónimos de cambio. Grabado por y para estudiantes.</p>
+                        </div>
+                    </div>
+                    <div style="display:flex; gap:0.7rem; align-items:flex-start; background:#fffbeb; border-radius:8px; padding:0.8rem; border-left:3px solid var(--dorado);">
+                        <span style="font-size:1.2rem;">📸</span>
+                        <div>
+                            <h4 style="font-size:0.76rem; font-weight:700; color:var(--azul-noche); margin-bottom:0.2rem;">Historias y Reels</h4>
+                            <p style="font-size:0.68rem; color:var(--gris-texto); line-height:1.4;">Frases reflexivas, estadísticas sobre bullying y testimonios visuales. Formato adaptado a Instagram y TikTok.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div>
+                <h3 style="font-size:0.82rem; font-weight:700; text-transform:uppercase; color:var(--azul-noche); margin-bottom:0.8rem;">Plataformas de Difusión</h3>
+                <div style="display:flex; flex-direction:column; gap:0.6rem;">
+                    <div class="red-social rs-ig">
+                        <span class="rs-icon"><i class="fab fa-instagram" style="color:#e1306c;"></i></span>
+                        <div>
+                            <strong style="font-size:0.75rem;">Instagram</strong>
+                            <p style="font-size:0.65rem; color:var(--gris-texto); font-weight:400;">Reels, historias y publicaciones reflexivas del colegio.</p>
+                        </div>
+                    </div>
+                    <div class="red-social rs-tt">
+                        <span class="rs-icon"><i class="fab fa-tiktok"></i></span>
+                        <div>
+                            <strong style="font-size:0.75rem;">TikTok</strong>
+                            <p style="font-size:0.65rem; color:var(--gris-texto); font-weight:400;">Videos cortos y de alto impacto para llegar a la juventud.</p>
+                        </div>
+                    </div>
+                    <div class="red-social rs-wa">
+                        <span class="rs-icon"><i class="fab fa-whatsapp" style="color:#25d366;"></i></span>
+                        <div>
+                            <strong style="font-size:0.75rem;">WhatsApp</strong>
+                            <p style="font-size:0.65rem; color:var(--gris-texto); font-weight:400;">Grupos escolares y cadenas familiares para incluir a los padres.</p>
+                        </div>
+                    </div>
+                    <div class="red-social rs-yt">
+                        <span class="rs-icon"><i class="fab fa-youtube" style="color:#ff0000;"></i></span>
+                        <div>
+                            <strong style="font-size:0.75rem;">YouTube</strong>
+                            <p style="font-size:0.65rem; color:var(--gris-texto); font-weight:400;">Archivo permanente de todas las dramatizaciones y podcasts.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 8. EVALUACIÓN -->
+    <div class="grid-2" style="margin-bottom:1.5rem;">
+        <div class="card card-accent-verde">
+    <h2 class="sec-title"><span class="num">09</span> Evaluación e Impacto Estadístico</h2>
+    
+    <div class="eval-item">
+        <i class="fas fa-users-viewfinder"></i> 
+        <strong>Validación Poblacional:</strong> Encuesta a la poblacion estudiantil (Google Forms) para contrastar la percepción inicial vs. final.
+    </div>
+
+    <div class="eval-item">
+        <i class="fas fa-clipboard-check"></i> 
+        <strong>Informes de Brigada:</strong> Reporte técnico con datos reales de incidencias detectadas en puntos críticos (comparativa antes/después).
+    </div>
+    <div class="eval-item">
+        <i class="fas fa-shield-alt"></i> 
+        <strong>Eficacia Disuasiva:</strong> Medición de la reducción de actos de acoso en baños y pasillos mediante presencia física activa.
+    </div>
+
+    <div class="eval-item">
+        <i class="fas fa-chart-pie"></i> 
+        <strong>Índice de Reducción:</strong> Meta estadística de disminución del 50% en la incidencia de bullying reportada a mediano plazo.
+    </div>
+    <div class="eval-item">
+        <i class="fas fa-broadcast-tower"></i> 
+        <strong>Alcance de Conciencia:</strong> Analítica digital de la Célula Creativa (impacto y visualizaciones de podcasts y videos).
+    </div>
+</div>
+        <div class="conclusion-card">
+            <h2 class="sec-title" style="color:var(--dorado); border-color:var(--dorado);"><span class="num" style="background:var(--dorado); color:var(--azul-noche);">10</span> Conclusión</h2>
+            <p>
+                "Al dramatizar la realidad en el aula, el estudiante se reconoce como agresor, víctima, espectador o defensor. Al llevar esa historia al acto cívico, toda la comunidad se involucra. Al activar las brigadas, los puntos críticos se transforman. Y al viralizar el contenido, el mensaje trasciende los muros del colegio."
+            </p>
+            <p style="margin-top:1rem;">
+                "La U.E. Buena Fe no espera que el bullying desaparezca solo: <strong style="color:var(--dorado-claro);">lo combate todos los días, en cada aula, en cada recreo, en cada pantalla.</strong>"
+            </p>
+            <div class="firma">"Justicia Escolar en Satélite Norte" · U.E. Buena Fe · 2026</div>
+        </div>
+    </div>
+
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <!--  CARTEL REFLEXIVO ANTI-BULLYING                           -->
+    <!-- ══════════════════════════════════════════════════════════ -->
+    <div class="cartel">
+        <span class="estrella-deco">🤝</span>
+        <p class="linea-superior">U.E. Buena Fe · Satélite Norte · Warnes · 2026</p>
+        <h2>
+            Juntos Luchamos
+            <span>Contra el Bullying</span>
+        </h2>
+        <p class="subtexto">Porque el respeto no es una opción — es nuestra responsabilidad compartida.</p>
+
+        <div class="cartel-lema">
+            En Buena Fe, nadie enfrenta el acoso solo.
+        </div>
+
+        <div class="cartel-actores">
+            <div class="actor-pill"><i class="fas fa-user-graduate"></i> Estudiantes</div>
+            <div class="actor-pill"><i class="fas fa-chalkboard-user"></i> Docentes</div>
+            <div class="actor-pill"><i class="fas fa-people-roof"></i> Padres de Familia</div>
+            <div class="actor-pill"><i class="fas fa-building-columns"></i> Dirección</div>
+            <div class="actor-pill"><i class="fas fa-shield-halved"></i> Brigadas</div>
+        </div>
+
+        <div class="cartel-compromiso">
+            <div class="compromiso-item">
+                <div class="ci-icono">👁️</div>
+                <h4>Ver</h4>
+                <p>Si lo ves, no lo ignores. El silencio también es parte del problema.</p>
+            </div>
+            <div class="compromiso-item">
+                <div class="ci-icono">🗣️</div>
+                <h4>Hablar</h4>
+                <p>Denuncia sin miedo. Aquí tienes brigadas, docentes y dirección que te escuchan.</p>
+            </div>
+            <div class="compromiso-item">
+                <div class="ci-icono">🤝</div>
+                <h4>Actuar</h4>
+                <p>Un solo gesto de apoyo puede cambiar el día, la semana o la vida de alguien.</p>
+            </div>
+            <div class="compromiso-item">
+                <div class="ci-icono">💛</div>
+                <h4>Cuidar</h4>
+                <p>El respeto se construye entre todos, dentro y fuera del aula, todos los días.</p>
+            </div>
+        </div>
+
+        <p style="color:var(--dorado-claro); font-family:'Oswald',sans-serif; font-size:clamp(0.9rem,2.5vw,1.2rem); font-weight:600; letter-spacing:0.05em; margin-top:0.5rem;">
+            "Sé el cambio que quieres ver en tu colegio."
+        </p>
+
+        <p class="cartel-footer-text">© 2026 Comisión Disciplinaria · U.E. Buena Fe · Satélite Norte, Warnes</p>
+    </div>
+
+    <!-- BOTÓN IMPRIMIR -->
+    <div class="no-print" style="text-align:center; margin-bottom:2rem;">
+        <button class="btn-print" onclick="window.print()">
+            <i class="fas fa-print"></i> Generar Plan para Dirección
+        </button>
+    </div>
+
+</main>
+
+<footer>
+    &copy; 2026 Comisión Disciplinaria · U.E. Buena Fe · Satélite Norte, Warnes
+</footer>
+
+</body>
+</html>
